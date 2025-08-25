@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Shortener</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  {% if adsense_client %}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_client }}" crossorigin="anonymous"></script>
+  {% endif %}
+</head>
+<body>
+  <header>
+    <nav class="nav"><a href="/">Home</a></nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p>© {{ 2025 }} QR Shortener · <a href="#" rel="nofollow">Privacy</a></p>
+  </footer>
+</body>
+</html>

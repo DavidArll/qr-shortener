@@ -1,0 +1,17 @@
+:root { --bg:#0f172a; --fg:#e2e8f0; --card:#111827; --accent:#22c55e; }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,Arial,Helvetica,sans-serif}
+header{background:#0b1220;border-bottom:1px solid #1f2937}
+.nav{max-width:960px;margin:0 auto;padding:12px}
+.nav a{color:var(--fg);text-decoration:none;font-weight:600}
+main{max-width:960px;margin:0 auto;padding:24px}
+.hero h1{margin:.2rem 0}
+.form{display:flex;gap:8px;margin:16px 0}
+.form input{flex:1;padding:10px;border-radius:8px;border:1px solid #374151;background:#0b1220;color:var(--fg)}
+.form button{padding:10px 16px;border-radius:8px;border:none;background:var(--accent);color:#052e16;font-weight:700;cursor:pointer}
+.result{margin-top:16px;padding:16px;border:1px solid #1f2937;border-radius:12px;background:var(--card)}
+.qr{margin-top:8px;border:8px solid #0b1220;border-radius:8px;background:#fff}
+.error{color:#fca5a5;margin:8px 0}
+.ads{text-align:center;margin:24px 0}
+.donate{margin-top:12px}
+footer{opacity:.7;text-align:center;padding:24px}

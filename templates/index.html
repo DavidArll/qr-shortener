@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+{% block content %}
+<section class="hero">
+  <h1>URL Shortener & QR Generator</h1>
+  <p>Paste a URL to shorten and get a QR in one click.</p>
+</section>
+
+{% if error %}
+  <div class="error">{{ error }}</div>
+{% endif %}
+
+<form method="post" action="/create" class="form">
+  <input type="url" name="url" placeholder="https://example.com" required>
+  <button type="submit">Shorten & Generate</button>
+</form>
+
+{% if short_url %}
+<section class="result">
+  <h2>Result</h2>
+  <p><strong>Short URL:</strong> <a href="{{ short_url }}" target="_blank">{{ short_url }}</a></p>
+  <img class="qr" src="data:image/png;base64,{{ qr_image }}" alt="QR Code">
+</section>
+{% endif %}
+
+<div class="ads">
+  {% if adsense_client and adsense_slot %}
+  <ins class="adsbygoogle" style="display:block" data-ad-client="{{ adsense_client }}" data-ad-slot="{{ adsense_slot }}" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  {% endif %}
+</div>
+
+{% if donate_provider == 'paypal' and paypal_email %}
+<form action="https://www.paypal.com/donate" method="post" target="_blank" class="donate">
+  <input type="hidden" name="business" value="{{ paypal_email }}">
+  <input type="hidden" name="currency_code" value="USD">
+  <button type="submit">Support with a donation</button>
+</form>
+{% endif %}
+{% endblock %}
